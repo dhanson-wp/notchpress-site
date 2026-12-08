@@ -20,7 +20,7 @@ Drop a blog's link on the new **Follow this blog** target, press the Follow butt
 
 Following in the Reader needs a WordPress.com sign-in, and until now only builds made with your own WordPress.com app keys could do that. NotchPress is open source, so the copy you download can't carry an app secret.
 
-Version 0.5.0 fixes that with a small sign-in service that lives right here on notchpress.space.fast. It holds the secret and does the one step that needs it, trading your sign-in code for a token. It keeps nothing, and the code is [in the repo](https://github.com/dhanson-wp/notchpress/tree/main/services/auth) like everything else. After you approve the sign-in, your browser shows a "You can close this tab" page and hands you back to NotchPress.
+Version 0.5.0 fixes that with a small sign-in service that lives right here on notchpress.space.fast. It holds the secret and does the one step that needs it, trading your sign-in code for a token. It keeps nothing, and the code is [in the repo](https://github.com/dhanson-wp/notchpress-site) like everything else. After you approve the sign-in, your browser shows a "You can close this tab" page and hands you back to NotchPress.
 
 **Settings › Sites** now shows which WordPress.com account you're signed in to, with an **Add sites…** button that lists that account's sites without signing in again. Sites you connected with an application password can be switched to the WordPress.com sign-in, keeping their drafts and settings.
 

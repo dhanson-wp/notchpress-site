@@ -1,4 +1,16 @@
-# NotchPress sign-in service
+# notchpress-site
+
+Everything served at <https://notchpress.space.fast>, one Spacefast Space:
+
+- **The website**: `index.html` and `assets/`.
+- **The blog**: Markdown posts in `blog-src/posts/`, built into `blog/` (see [Blog](#blog)).
+- **The WordPress.com sign-in service** that downloaded copies of [NotchPress](https://github.com/dhanson-wp/notchpress) use: `functions/` and `src/`.
+
+They share one Space, so every publish has to carry all three. `zsh tools/publish-site.sh` takes care of that (see [Deploy](#setting-it-up)).
+
+The app itself lives in [dhanson-wp/notchpress](https://github.com/dhanson-wp/notchpress). The service's URLs (`/callback`, `/exchange`) are baked into released builds, so they must not move.
+
+## The sign-in service
 
 NotchPress is open source, so the copies people download can't carry a WordPress.com app secret. This small service holds it and does the one step that needs it: trading a sign-in code for a token.
 
@@ -10,7 +22,7 @@ It has no dependencies and no storage. It never logs or keeps codes, verifiers, 
 | `POST /exchange` | NotchPress trades the code for a token. The service checks the PKCE verifier first, so a code caught by another app is useless. |
 | `GET /health` | `{"ok": true, "configured": true}` once the client ID and secret are set. |
 
-The full contract is in [docs/wpcom-oauth.md](../../docs/wpcom-oauth.md#broker-contract).
+The full contract is in the app repo's [docs/wpcom-oauth.md](https://github.com/dhanson-wp/notchpress/blob/main/docs/wpcom-oauth.md#broker-contract).
 
 ## Settings
 
@@ -27,17 +39,17 @@ The full contract is in [docs/wpcom-oauth.md](../../docs/wpcom-oauth.md#broker-c
 2. **Deploy.** The service runs as [Spacefast](https://spacefast.com) Worker routes in the `notchpress` Space, next to the NotchPress landing page. `functions/callback.js`, `functions/exchange.js` and `functions/health.js` claim only those three paths; every other path is the Space's static files. The landing page is `index.html` plus the `assets/` folder (icon, screenshots, demo videos). The blog is `blog/` (generated, see below). Publish those with the three `functions/` files and `src/broker.js`, and leave `README.md`, `package.json`, `test/` and `blog-src/` out, since anything published is served.
 
    ```bash
-   zsh tools/publish-site.sh preview      # a preview version, live site untouched
+   zsh tools/publish-site.sh --dry-run    # show what would be published
    zsh tools/publish-site.sh production   # live, then checks /health, /callback and the blog
    ```
 
-   The script stages exactly the files above, refuses to publish if any sign-in file is missing, and checks the live routes afterwards. Use it rather than `sf publish` in this folder, which would also publish the files that must stay out.
+   The script stages exactly the files above, refuses to publish if any sign-in file is missing, and checks the live routes afterwards. It needs the Spacefast CLI signed in to Derek's team (`sf whoami`). Preview versions (`preview`) build, but their notchpress--vN.space.fast links answer 503 for this Space, so they can't be used to check anything; if a live check fails, roll back in Spacefast's Deployments. Use it rather than `sf publish` in this folder, which would also publish the files that must stay out.
 
    Then add two Space Variables in the Space's settings: `WPCOM_CLIENT_ID`, and `WPCOM_CLIENT_SECRET` marked secret. The secret never goes in this repo.
 
    To try it locally, or on any host that runs Node 18+ behind HTTPS: `node src/node.js` with the variables above, plus `PORT`, and `PUBLIC_ORIGIN` when a proxy sits in front.
 3. **Check it:** `curl https://<service>/health` should say `"configured": true`.
-4. **Point releases at it.** Fill in `tools/wpcom-public.json` in the repo and commit it. These values are public; the secret is not among them.
+4. **Point releases at it.** Fill in `tools/wpcom-public.json` in the app repo and commit it. These values are public; the secret is not among them.
 
    ```json
    {
@@ -47,7 +59,7 @@ The full contract is in [docs/wpcom-oauth.md](../../docs/wpcom-oauth.md#broker-c
    }
    ```
 
-   The next `tools/release.sh` builds a NotchPress that signs in through the service. To try it before a release, put the same three values in `Secrets.local.json` (leave `WPCOM_CLIENT_SECRET` empty) and run `./build.sh --open`.
+   In the app repo, the next `tools/release.sh` builds a NotchPress that signs in through the service. To try it before a release, put the same three values in `Secrets.local.json` (leave `WPCOM_CLIENT_SECRET` empty) and run `./build.sh --open`.
 
 ## Blog
 
@@ -65,12 +77,11 @@ Body in Markdown. `{root}` links to the site root, e.g. `{root}assets/status.jpg
 > **Tip:** a line like this becomes a tip box.
 ```
 
-Then run `node blog-src/build.mjs` from `services/auth`. It writes `blog/index.html`, `blog/<slug>/index.html` and the Atom feed `blog/feed.xml`, and refreshes the "From the blog" band on the home page with the three newest posts. Commit the output and publish the whole `blog/` folder with the rest. `--preview` makes links point at `index.html` files for viewing without a web server; don't commit or publish that build.
+Then run `node blog-src/build.mjs` from the repo root. It writes `blog/index.html`, `blog/<slug>/index.html` and the Atom feed `blog/feed.xml`, and refreshes the "From the blog" band on the home page with the three newest posts. Commit the output and publish the whole `blog/` folder with the rest. `--preview` makes links point at `index.html` files for viewing without a web server; don't commit or publish that build.
 
 ## Tests
 
 ```bash
-cd services/auth
 npm test
 ```
 

@@ -3,7 +3,7 @@
 //   blog/index.html, blog/<slug>/index.html, blog/feed.xml
 // and refreshes the "From the blog" band and nav link in index.html.
 //
-//   node blog-src/build.mjs            (from services/auth)
+//   node blog-src/build.mjs            (from the repo root)
 //   node blog-src/build.mjs --preview  links point at index.html files, for
 //                                      viewing the output without a web server
 //
