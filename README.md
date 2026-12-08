@@ -8,6 +8,8 @@ Everything served at <https://notchpress.space.fast>, one Spacefast Space:
 
 They share one Space, so every publish has to carry all three. `zsh tools/publish-site.sh` takes care of that (see [Deploy](#setting-it-up)).
 
+**This repo doesn't take contributions.** It's public so you can see how the site and the sign-in service work, but issues and pull requests aren't accepted here. To report a bug in NotchPress, or suggest something, use the [app's issues](https://github.com/dhanson-wp/notchpress/issues). The sign-in service is MIT licensed; the website, blog and design are not (see [LICENSE](LICENSE)).
+
 The app itself lives in [dhanson-wp/notchpress](https://github.com/dhanson-wp/notchpress). The service's URLs (`/callback`, `/exchange`) are baked into released builds, so they must not move.
 
 ## The sign-in service

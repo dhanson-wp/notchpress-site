@@ -1,4 +1,17 @@
-MIT License
+Copyright (c) 2026 Derek Hanson. All rights reserved.
+
+This repository is public so you can see how notchpress.space.fast is built,
+but it is not open source. The website, the blog posts, the design, the
+images and the video in this repository may not be copied or reused without
+permission.
+
+The one exception is the WordPress.com sign-in service: the files in
+functions/, src/ and test/. They are licensed under the MIT License below,
+as they were in the NotchPress app repository.
+
+-------------------------------------------------------------------------------
+
+MIT License (functions/, src/, test/)
 
 Copyright (c) 2026 Derek Hanson
 
