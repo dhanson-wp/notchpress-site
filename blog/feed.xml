@@ -5,9 +5,36 @@
   <link href="https://notchpress.space.fast/blog/feed.xml" rel="self"/>
   <link href="https://notchpress.space.fast/blog/"/>
   <id>https://notchpress.space.fast/blog/</id>
-  <updated>2026-12-08T12:00:00Z</updated>
+  <updated>2026-12-10T12:00:00Z</updated>
   <author><name>Derek Hanson</name></author>
   <icon>https://notchpress.space.fast/assets/favicon-64.png</icon>
+  <entry>
+    <title>NotchPress 0.6.0: links, a trash can, and fresh posts</title>
+    <link href="https://notchpress.space.fast/blog/links-trash-and-fresh-posts/"/>
+    <id>https://notchpress.space.fast/blog/links-trash-and-fresh-posts/</id>
+    <published>2026-12-10T12:00:00Z</published>
+    <updated>2026-12-10T12:00:00Z</updated>
+    <category term="Release"/>
+    <summary>Link text as you write, move drafts you don't need to the trash with undo, and a notch that starts a new post instead of quietly editing one you already published.</summary>
+    <content type="html">&lt;p&gt;Version 0.6.0 is a polish release. It fills in a few things you reach for every day, and it fixes the one that could bite: typing into a post that's already live.&lt;/p&gt;
+&lt;h2 id=&quot;link-text-as-you-write&quot;&gt;Link text as you write&lt;/h2&gt;
+&lt;p&gt;Select some words and press &lt;kbd&gt;⌘&lt;/kbd&gt;&lt;kbd&gt;K&lt;/kbd&gt;, click the &lt;strong&gt;Link&lt;/strong&gt; button that appears by the selection, or right-click and choose &lt;strong&gt;Add Link…&lt;/strong&gt;, then paste or type the address and press &lt;strong&gt;Add&lt;/strong&gt;.&lt;/p&gt;
+&lt;figure class=&quot;pic&quot;&gt;&lt;img src=&quot;https://notchpress.space.fast/assets/blog/link-text-0.6.0.jpg&quot; alt=&quot;Linking selected text in the NotchPress composer&quot; loading=&quot;lazy&quot;&gt;&lt;/figure&gt;
+&lt;ul&gt;&lt;li&gt;Pasting a web address over selected text links it in one step.&lt;/li&gt;&lt;li&gt;Links show in blue while you write and publish as regular links.&lt;/li&gt;&lt;li&gt;Put the cursor in a link and press &lt;kbd&gt;⌘&lt;/kbd&gt;&lt;kbd&gt;K&lt;/kbd&gt; to change or remove it.&lt;/li&gt;&lt;/ul&gt;
+&lt;h2 id=&quot;move-drafts-to-the-trash-with-undo&quot;&gt;Move drafts to the trash, with undo&lt;/h2&gt;
+&lt;p&gt;Hover a draft in Drafts and click the trash button, use its right-click menu, or click the trash button at the top of the composer. A draft that's also on your site goes to the site's trash; one that's only on this Mac is deleted. Undo is offered for a few seconds, and nothing is removed until then.&lt;/p&gt;
+&lt;p&gt;A post that's already published is never trashed. On a live post, the button discards your unsent edits instead.&lt;/p&gt;
+&lt;figure class=&quot;pic&quot;&gt;&lt;img src=&quot;https://notchpress.space.fast/assets/blog/drafts-trash-0.6.0.jpg&quot; alt=&quot;The Drafts list with an Undo bar after deleting a draft, and untitled posts showing the start of their text&quot; loading=&quot;lazy&quot;&gt;&lt;/figure&gt;
+&lt;p&gt;Untitled posts in the &lt;strong&gt;Recent on&lt;/strong&gt; list now show the start of their text instead of a column of &quot;Untitled&quot;, which helps a lot if you post statuses and photos.&lt;/p&gt;
+&lt;h2 id=&quot;a-fresh-post-when-you-need-one&quot;&gt;A fresh post when you need one&lt;/h2&gt;
+&lt;p&gt;Opening a post from the recent posts list used to leave it sitting in the composer. Come back an hour later, type a new thought, press the button, and you'd update that old post instead of starting a new one.&lt;/p&gt;
+&lt;p&gt;Now, when the notch opens and finds a published post that has sat untouched for more than 10 minutes, it starts a new post instead. Edits you haven't sent are kept. And while the composer does hold a live post, a banner says so, with &lt;strong&gt;View&lt;/strong&gt; and &lt;strong&gt;New post&lt;/strong&gt; buttons.&lt;/p&gt;
+&lt;figure class=&quot;pic&quot;&gt;&lt;img src=&quot;https://notchpress.space.fast/assets/blog/editing-published-0.6.0.jpg&quot; alt=&quot;The &amp;quot;Editing a published post&amp;quot; banner with View and New post buttons&quot; loading=&quot;lazy&quot;&gt;&lt;/figure&gt;
+&lt;p&gt;A few related fixes came along:&lt;/p&gt;
+&lt;ul&gt;&lt;li&gt;Opening a post from the list reads it fresh from the site, unless you have unsent edits, so an old copy can't overwrite changes made elsewhere.&lt;/li&gt;&lt;li&gt;A post saved as a draft from the notch and then published on the site is known as published the next time the list loads.&lt;/li&gt;&lt;/ul&gt;
+&lt;aside class=&quot;tip&quot;&gt;&lt;b&gt;Tip&lt;/b&gt;&lt;p&gt;Copy a link, select the words you want to link, and paste. NotchPress makes the link for you, no dialog needed.&lt;/p&gt;&lt;/aside&gt;
+&lt;p&gt;Download 0.6.0 from the &lt;a href=&quot;https://notchpress.space.fast/&quot;&gt;home page&lt;/a&gt;, or see everything that changed in the &lt;a href=&quot;https://github.com/dhanson-wp/notchpress/blob/main/CHANGELOG.md&quot;&gt;changelog&lt;/a&gt;.&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>NotchPress 0.5.0: follow blogs, and sign in with WordPress.com</title>
     <link href="https://notchpress.space.fast/blog/follow-and-wordpress-com-sign-in/"/>
