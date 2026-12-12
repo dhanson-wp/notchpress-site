@@ -31,4 +31,55 @@
       if (v && ver) ver.textContent = 'Latest: version ' + v + '.';
     })
     .catch(() => {});
+  // phone menu: the notch grows down into a sheet of links
+  {
+    const root = document.documentElement;
+    const mbtn = document.querySelector('.menu-btn'), menu = document.getElementById('menu'), scrim = document.querySelector('.scrim');
+    if (mbtn && menu) {
+      const links = [...menu.querySelectorAll('a')].filter(a => !a.classList.contains('menu-brand'));
+      menu.querySelectorAll('li').forEach((li, i) => li.style.setProperty('--i', Math.min(i, 4)));
+      const set = (open, kb) => {
+        root.classList.toggle('menu-open', open);
+        mbtn.setAttribute('aria-expanded', String(open));
+        mbtn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+        menu.inert = !open;
+        if (open) { const n = document.getElementById('notch'); if (n) n.classList.remove('open'); if (kb) setTimeout(() => links[0] && links[0].focus({ preventScroll: true }), 60); }
+      };
+      menu.inert = true;
+      const pin = () => root.classList.toggle('np-pinned', scrollY > 40);
+      addEventListener('scroll', pin, { passive: true }); pin();
+      mbtn.addEventListener('click', e => set(!root.classList.contains('menu-open'), e.detail === 0));
+      scrim && scrim.addEventListener('click', () => set(false));
+      links.forEach(a => a.addEventListener('click', () => set(false)));
+      addEventListener('keydown', e => {
+        if (!root.classList.contains('menu-open')) return;
+        if (e.key === 'Escape') { set(false); mbtn.focus(); }
+        if (e.key === 'Tab') {
+          const items = [mbtn, ...links], i = items.indexOf(document.activeElement);
+          if (e.shiftKey && i <= 0) { e.preventDefault(); items[items.length - 1].focus(); }
+          else if (!e.shiftKey && i === items.length - 1) { e.preventDefault(); items[0].focus(); }
+        }
+      });
+      matchMedia('(max-width: 600px)').addEventListener('change', e => { if (!e.matches) set(false); });
+    }
+  }
+
+  // sections rise in once, the first time they scroll into view
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    const els = [...document.querySelectorAll('main .head, main .shot, main .capture > *, main .feat, main .install > *, main .post-card, main .entry, main .close-in')]
+      .filter(el => el.getBoundingClientRect().top > innerHeight);
+    const io = new IntersectionObserver(entries => {
+      let n = 0;
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        const el = en.target;
+        io.unobserve(el);
+        el.style.transitionDelay = Math.min(n++, 4) * 40 + 'ms';
+        el.classList.add('in');
+        // hand the element back to its own hover transitions once it has arrived
+        setTimeout(() => { el.classList.remove('rv', 'in'); el.style.transitionDelay = ''; }, 700 + 160);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(el => { el.classList.add('rv'); io.observe(el); });
+  }
 }
