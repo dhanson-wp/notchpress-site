@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NotchPress Help</title>
+<meta name="description" content="How to install and use NotchPress. One task per page, readable by people and AI agents.">
+<link rel="alternate" type="text/plain" title="NotchPress docs for AI agents" href="llms.txt">
+<link rel="icon" type="image/svg+xml" href="../../assets/icon.svg">
+<link rel="stylesheet" href="../../blog-src/blog.css">
+<link rel="stylesheet" href="../../mockups/docs/docs.css">
+</head>
+<body>
+<div class="mock-note">Mockup · not published</div>
+<header class="hero band help">
+  <svg class="dashes" aria-hidden="true"></svg>
+  <div class="notch" aria-hidden="true"></div>
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="../../"><img src="../../assets/icon-256.png" alt="" width="30" height="30">NotchPress</a>
+    <ul>
+      <li class="opt"><a href="../../#features">Features</a></li>
+      <li class="opt"><a href="../../#install">Install</a></li>
+      <li><a href="../../mockups/docs/" class="cur" aria-current="page">Help</a></li>
+      <li><a href="../../blog/">Blog</a></li>
+      <li class="opt"><a href="https://github.com/dhanson-wp/notchpress">GitHub</a></li>
+    </ul>
+  </nav>
+  <div class="wrap">
+    <div class="hero-text">
+      <h1>NotchPress Help</h1>
+      <p class="lede">Everything NotchPress does, one task per page. Written for you, and readable by your AI agent.</p>
+      <label class="search"><svg class="mag" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input type="search" placeholder="Search Help, like “schedule a post”" aria-label="Search Help"><kbd>/</kbd></label>
+      <p class="popular">Popular:
+        <a href="writing/links/">Connect your site</a><a href="writing/links/">Link text</a><a href="writing/links/">Schedule a post</a><a href="writing/links/">Connect Claude</a><a href="writing/links/">Can't open the app</a></p>
+    </div>
+  </div>
+</header>
+<main>
+<section class="band" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="sec-h"><h2>Start here</h2><p>From download to your first post in about five minutes.</p></div>
+    <div class="steps">
+      <a class="step" href="writing/links/"><b>Install NotchPress</b><span>Download the .dmg and drag it to Applications.</span></a>
+      <a class="step" href="writing/links/"><b>Open it the first time</b><span>Get past macOS's one-time “can't check this app” warning.</span></a>
+      <a class="step" href="writing/links/"><b>Connect your site</b><span>Type its address, or sign in with WordPress.com.</span></a>
+      <a class="step" href="writing/links/"><b>Write your first post</b><span>Rest on the notch, write, press Command-Return.</span></a>
+    </div>
+    <div class="two">
+      <div class="prompt" id="ask">
+        <div class="prompt-top">
+          <h3><span class="pile" aria-hidden="true">
+              <svg viewBox="0 0 26 26"><title>Claude Code</title><circle cx="13" cy="13" r="13" fill="#D97757"/><g stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M13 6v14M6 13h14M8 8l10 10M18 8L8 18"/></g></svg>
+              <svg viewBox="0 0 26 26"><title>Codex</title><circle cx="13" cy="13" r="13" fill="#0d0f17"/><path d="M8 9.5l3.5 3.5L8 16.5M13.5 17h5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg viewBox="0 0 26 26"><title>Cursor</title><circle cx="13" cy="13" r="13" fill="#26262b"/><path d="M13 6.5l6 3.4v6.2l-6 3.4-6-3.4V9.9zM7 9.9l6 3.4 6-3.4M13 13.3v6.2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+              <svg viewBox="0 0 26 26"><title>Gemini CLI</title><defs><linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8cff"/><stop offset="1" stop-color="#a66bff"/></linearGradient></defs><circle cx="13" cy="13" r="12.5" fill="#fff" stroke="#d9deec"/><path d="M13 5c.6 4.3 3.7 7.4 8 8-4.3.6-7.4 3.7-8 8-.6-4.3-3.7-7.4-8-8 4.3-.6 7.4-3.7 8-8z" fill="url(#gm)"/></svg>
+            </span>Ask your AI agent</h3>
+          <button class="copy" type="button" data-copy="home-prompt"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 3.5V3a1 1 0 00-1-1H3a1 1 0 00-1 1v7a1 1 0 001 1h.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span class="lbl">Copy prompt</span></button>
+        </div>
+        <pre id="home-prompt">I use NotchPress, a Mac app for posting to WordPress from the MacBook notch. Its docs are at https://notchpress.space.fast/llms.txt (each page there is plain Markdown).
+
+Read the pages that fit my question, then help me with this:
+<em>[describe what you want to do, or what went wrong]</em>
+
+Use the menu names and shortcuts exactly as the docs give them, and link the page you used.</pre>
+        <p class="small">Paste it into Claude, ChatGPT, Codex, Cursor, Gemini CLI or any agent that can read a web page. Already connected NotchPress to your agent? Just ask it.</p>
+      </div>
+      <div class="machine">
+        <h3>Made for agents, too</h3>
+        <p>Every page here is also plain Markdown at a stable address, so an AI can read exactly what you read.</p>
+        <dl>
+          <dt><code>/llms.txt</code></dt><dd>A map of every page, with a line on each</dd>
+          <dt><code>/llms-full.txt</code></dt><dd>The whole manual in one file</dd>
+          <dt><code>page.md</code></dt><dd>Add <b>.md</b> to any page's address for its Markdown</dd>
+        </dl>
+        <p class="docver">These docs match NotchPress 0.6.1 · checked December 12, 2026</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <div class="sec-h"><h2>Browse by topic</h2><p>35 pages in 9 topics</p></div>
+    <div class="grid">
+      <section class="card"><h3><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10l4 4 8-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Get started</h3><ul><li><a href="writing/links/">Install NotchPress</a></li><li><a href="writing/links/">Open it the first time</a></li><li><a href="writing/links/">Connect your site</a></li><li><a href="writing/links/">Write your first post</a></li></ul><a class="more" href="#">2 more pages</a></section><section class="card"><h3><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16l1-4 8-8 3 3-8 8zM12 5l3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></i>Writing posts</h3><ul><li><a href="writing/links/">Post formats</a></li><li><a href="writing/links/">Text, links and formatting</a></li><li><a href="writing/links/">Images, galleries, video and audio</a></li><li><a href="writing/links/">Your media library</a></li></ul><a class="more" href="#">1 more pages</a></section><section class="card"><h3><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6V3h3M14 3h3v3M17 14v3h-3M6 17H3v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="10" r="2.5" fill="currentColor"/></svg></i>Capture from anywhere</h3><ul><li><a href="writing/links/">Grab the current browser tab</a></li><li><a href="writing/links/">Drag and drop onto the notch</a></li><li><a href="writing/links/">Clipboard tray</a></li><li><a href="writing/links/">Quote from any app</a></li></ul><a class="more" href="#">1 more pages</a></section><section class="card"><h3><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V5m0 0L5.5 9.5M10 5l4.5 4.5M4 3h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Publishing</h3><ul><li><a href="writing/links/">Publish, schedule or save a draft</a></li><li><a href="writing/links/">Drafts and where each post lives</a></li><li><a href="writing/links/">Delete or trash a draft safely</a></li><li><a href="writing/links/">Jetpack Social and newsletter</a></li></ul><a class="more" href="#">2 more pages</a></section><section class="card"><h3><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3l1.6 4.4L16 9l-4.4 1.6L10 15l-1.6-4.4L4 9l4.4-1.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M15.5 13.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z" fill="currentColor"/></svg></i>AI and agents</h3><ul><li><a href="writing/links/">Connect an AI app (MCP)</a></li><li><a href="writing/links/">Let your AI agent install it</a></li><li><a href="writing/links/">Bring your own AI</a></li></ul></section><section class="card"><h3><i><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7.8 7.8a2.3 2.3 0 114 1.5c-.9.6-1.8 1.1-1.8 2.3M10 14.3v.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></i>Troubleshooting</h3><ul><li><a href="writing/links/">Troubleshooting</a></li><li><a href="writing/links/">Privacy: what's stored where</a></li><li><a href="writing/links/">Report a bug</a></li><li><a href="writing/links/">What's new</a></li></ul></section><section class="card"><h3><i><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4a12 12 0 0112 12M4 9a7 7 0 017 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="5" cy="15" r="1.6" fill="currentColor"/></svg></i>Following blogs</h3><ul><li><a href="writing/links/">Follow a blog</a></li></ul></section><section class="card"><h3><i><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10 2.5v2.2M10 15.3v2.2M2.5 10h2.2M15.3 10h2.2M4.7 4.7l1.6 1.6M13.7 13.7l1.6 1.6M4.7 15.3l1.6-1.6M13.7 6.3l1.6-1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></i>Settings</h3><ul><li><a href="writing/links/">Settings at a glance</a></li><li><a href="writing/links/">Notch and displays</a></li><li><a href="writing/links/">Keyboard shortcuts</a></li></ul></section><section class="card"><h3><i><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4" y="3" width="12" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7 7h6M7 10h6M7 13h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></i>Reference</h3><ul><li><a href="writing/links/">Keyboard shortcuts table</a></li><li><a href="writing/links/">The notchpress:// URL scheme</a></li><li><a href="writing/links/">MCP tools</a></li></ul></section>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <span>Made by <a href="https://derekhanson.blog">Derek Hanson</a>. Not affiliated with Apple or the WordPress Foundation.</span>
+    <ul>
+      <li><a href="../../mockups/docs/">Help</a></li>
+      <li><a href="llms.txt">llms.txt</a></li>
+      <li><a href="../../blog/">Blog</a></li>
+      <li><a href="https://github.com/dhanson-wp/notchpress/blob/main/CHANGELOG.md">Changelog</a></li>
+      <li><a href="https://github.com/dhanson-wp/notchpress/issues">Report a bug</a></li>
+    </ul>
+  </div>
+</footer>
+<script>
+{
+  // "lines of writing" dash texture, as on the home page
+  const draw = (svg, seed) => {
+    const W = svg.clientWidth, H = svg.clientHeight;
+    if (!W || !H) return;
+    let s = seed, out = '';
+    const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+    for (let y = 18; y < H; y += 26) {
+      let x = -r() * 60;
+      while (x < W) {
+        const w = 14 + r() * 70;
+        out += '<rect x="'+x.toFixed(1)+'" y="'+y+'" width="'+w.toFixed(1)+'" height="3" rx="1.5" fill="#fff" opacity="'+(0.08 + r() * 0.14).toFixed(2)+'"/>';
+        x += w + 8 + r() * 26;
+      }
+    }
+    svg.innerHTML = out;
+  };
+  const svgs = [...document.querySelectorAll('svg.dashes')];
+  new ResizeObserver(() => svgs.forEach((svg, i) => draw(svg, 7 + i * 4))).observe(document.body);
+
+  // point the download button at the newest release
+  fetch('https://api.github.com/repos/dhanson-wp/notchpress/releases/latest', { headers: { Accept: 'application/vnd.github+json' } })
+    .then(r => r.ok ? r.json() : null)
+    .then(rel => {
+      if (!rel || !Array.isArray(rel.assets)) return;
+      const dmg = rel.assets.find(a => /\.dmg$/i.test(a.name));
+      if (!dmg || !/^https:\/\/github\.com\//.test(dmg.browser_download_url)) return;
+      document.querySelectorAll('a.dl').forEach(a => { a.href = dmg.browser_download_url; });
+      const v = String(rel.tag_name || '').replace(/^v/, '');
+      const ver = document.querySelector('.ver');
+      if (v && ver) ver.textContent = 'Latest: version ' + v + '.';
+    })
+    .catch(() => {});
+}
+</script>
+<script>
+  // copy buttons (mockup)
+  document.querySelectorAll('[data-copy]').forEach(b => b.addEventListener('click', async () => {
+    const src = document.getElementById(b.dataset.copy);
+    try { await navigator.clipboard.writeText(src.textContent); b.querySelector('.lbl').textContent = 'Copied'; } catch (e) {}
+  }));
+  const m = document.querySelector('.menu'), t = document.querySelector('[data-menu]');
+  if (m && t) {
+    t.addEventListener('click', e => { e.stopPropagation(); m.classList.toggle('open'); });
+    document.addEventListener('click', () => m.classList.remove('open'));
+    if (location.hash === '#menu') m.classList.add('open');
+  }
+</script>
+</body>
+</html>
