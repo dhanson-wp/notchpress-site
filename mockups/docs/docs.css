@@ -133,3 +133,20 @@
 @media(max-width:860px){.docs{grid-template-columns:1fr;padding-top:24px}.side{display:none}.hero.slim .search{display:none}.steps{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}.related ul{grid-template-columns:1fr}.menu{width:min(330px,88vw)}}
 @media(max-width:600px){.hero.slim{padding-top:70px}.metarow{align-items:flex-start}.steps{grid-template-columns:1fr}}
 @media(max-width:600px){.hero.slim{padding-top:112px}.split{position:static}.metarow{position:relative}.menu{left:0;right:auto;top:auto;margin-top:8px;width:100%}}
+/* home v2: Get started is the first card, agent band below the topics */
+.hero-btns{margin-top:18px}
+.btn.sm{min-height:42px;font-size:15px;padding:0 18px}
+.btn.ghost.agent{gap:10px;padding-left:10px}
+.btn.ghost.agent .pile{--ring:#3b58e0}
+.btn.ghost.agent .pile svg{width:22px;height:22px}
+.card.first{background:linear-gradient(160deg,color-mix(in srgb,var(--blue) 10%,var(--bg)),var(--bg));border-color:color-mix(in srgb,var(--blue) 35%,var(--line))}
+.card .time{margin-left:auto;font-size:12px;font-weight:650;color:var(--blue-ink);background:color-mix(in srgb,var(--blue) 12%,transparent);border-radius:999px;padding:3px 9px;letter-spacing:0}
+.card ol{list-style:none;margin:14px 0 0;padding:0;font-size:15.5px;counter-reset:st}
+.card ol li{counter-increment:st;padding:5px 0;border-top:1px solid var(--line)}
+.card ol li:first-child{border-top:0}
+.card ol li a{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600}
+.card ol li a::before{content:counter(st);display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--blue);color:#fff;font-size:11.5px;font-weight:700;flex:none}
+.card ol li a:hover{color:var(--blue-ink)}
+.card.first .more{font-weight:500}
+.card ol li a{justify-content:flex-start}
+.card ol li a::after{margin-left:auto}
