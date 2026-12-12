@@ -41,7 +41,12 @@ p{margin:0}
 /* hero: the blue field */
 .hero{position:relative;color:#fff;background:linear-gradient(160deg,var(--b1),var(--b2) 70%);padding-top:clamp(84px,10vw,128px);padding-bottom:0;overflow:hidden;isolation:isolate}
 .dashes{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.5}
-.notch{position:absolute;left:50%;top:0;transform:translateX(-50%);width:200px;height:34px;background:#000;border-radius:0 0 18px 18px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;color:#fff;font-size:13px;font-weight:600;overflow:hidden;transition:width .55s cubic-bezier(.32,.72,0,1),height .55s cubic-bezier(.32,.72,0,1);z-index:2}
+.notch{position:fixed;left:50%;top:0;transform:translateX(-50%);width:200px;height:34px;background:#000;border-radius:0 0 18px 18px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;color:#fff;font-size:13px;font-weight:600;overflow:hidden;transition:width .55s cubic-bezier(.32,.72,0,1),height .55s cubic-bezier(.32,.72,0,1);z-index:60}
+.notch.pinned{transition:none;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.notch.pinned span{opacity:0;transition:none}
+/* the logo and name fly up into the notch as you scroll */
+.brand.flyer{position:fixed;left:0;top:0;margin:0;z-index:61;transform-origin:0 0;will-change:transform}
+.js-fly .nav .brand{opacity:0}
 .notch span{opacity:0;transition:opacity .25s;white-space:nowrap;display:flex;align-items:center;gap:8px}
 .notch .dot{width:9px;height:9px;border-radius:50%;background:#34c759;box-shadow:0 0 10px #34c759}
 .notch.open{width:min(360px,86vw);height:40px}
@@ -146,9 +151,9 @@ footer a{color:var(--soft)}
 </head>
 <body>
 
+<div class="notch" id="notch" aria-hidden="true"><span><i class="dot"></i>Published</span><span>Just now</span></div>
 <header class="hero band" id="top">
   <svg class="dashes" id="dashes" aria-hidden="true"></svg>
-  <div class="notch" id="notch" aria-hidden="true"><span><i class="dot"></i>Published</span><span>Just now</span></div>
   <nav class="nav" aria-label="Main">
     <a class="brand" href="#top"><img src="assets/icon-256.png" alt="" width="30" height="30">NotchPress</a>
     <ul>
@@ -385,10 +390,50 @@ Tell me what you did after each step, and stop if anything looks wrong.</pre>
   const notch = document.getElementById('notch');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!still) {
-    const cycle = () => { notch.classList.add('open'); setTimeout(() => notch.classList.remove('open'), 2600); };
+    const cycle = () => { if (scrollY > 0) return; notch.classList.add('open'); setTimeout(() => notch.classList.remove('open'), 2600); };
     setTimeout(cycle, 900);
     setInterval(cycle, 9000);
   }
+
+  // as you scroll, the logo and name fly up into the notch, which stays pinned at the top
+  const brand = document.querySelector('.nav .brand');
+  const flyer = brand.cloneNode(true);
+  flyer.classList.add('flyer');
+  flyer.setAttribute('aria-hidden', 'true');
+  flyer.tabIndex = -1;
+  document.body.appendChild(flyer);
+  document.documentElement.classList.add('js-fly');
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  let pinned = false;
+  const fly = () => {
+    const range = Math.min(180, innerHeight * .25);
+    let t = Math.min(1, Math.max(0, scrollY / range));
+    if (still) t = t > .5 ? 1 : 0;
+    const e = ease(t);
+    const r = brand.getBoundingClientRect();
+    const scale = 1 - .22 * e;
+    const nh = innerWidth <= 600 ? 28 : 34;
+    const base = innerWidth <= 600 ? 120 : 200;
+    const tw = r.width * .78, th = r.height * .78;
+    const tx = (innerWidth - tw) / 2, ty = (nh - th) / 2;
+    const top0 = r.top + scrollY; // where the logo sits before any scroll
+    // rise first, then slide along the top edge into the notch, so the logo never crosses the headline
+    const ey = 1 - Math.pow(1 - t, 3);
+    const x = r.left + (tx - r.left) * e, y = top0 + (ty - top0) * ey;
+    flyer.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + scale.toFixed(3) + ')';
+    if (t > 0) {
+      if (!pinned) { pinned = true; notch.classList.remove('open'); notch.classList.add('pinned'); }
+      notch.style.width = (base + (tw + 36 - base) * e).toFixed(1) + 'px';
+      notch.style.height = nh + 'px';
+    } else if (pinned) {
+      pinned = false; notch.classList.remove('pinned'); notch.style.width = ''; notch.style.height = '';
+    }
+  };
+  let raf = 0;
+  const queue = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; fly(); }); };
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  fly();
 
   // copy the Terminal command
   const btn = document.getElementById('copy');
