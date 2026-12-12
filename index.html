@@ -45,7 +45,7 @@ p{margin:0}
 .notch.pinned{transition:none;box-shadow:0 6px 24px rgba(0,0,0,.18)}
 .notch.pinned span{opacity:0;transition:none}
 /* the logo and name fly up into the notch as you scroll */
-.brand.flyer{position:fixed;left:0;top:0;margin:0;z-index:61;transform-origin:0 0;will-change:transform}
+.brand.flyer{position:fixed;left:0;top:0;margin:0;line-height:1.2;z-index:61;transform-origin:0 0;will-change:transform}
 .js-fly .nav .brand{opacity:0}
 .notch span{opacity:0;transition:opacity .25s;white-space:nowrap;display:flex;align-items:center;gap:8px}
 .notch .dot{width:9px;height:9px;border-radius:50%;background:#34c759;box-shadow:0 0 10px #34c759}
@@ -411,11 +411,17 @@ Tell me what you did after each step, and stop if anything looks wrong.</pre>
     if (still) t = t > .5 ? 1 : 0;
     const e = ease(t);
     const r = brand.getBoundingClientRect();
-    const scale = 1 - .22 * e;
+    // the icon shrinks to the height of the name's capitals as it goes in
+    const icon = flyer.querySelector('img');
+    const isz = 30 + (13 - 30) * e;
+    icon.style.width = icon.style.height = isz.toFixed(2) + 'px';
+    icon.style.borderRadius = (7 + (3.5 - 7) * e).toFixed(2) + 'px';
+    flyer.style.gap = (10 + (7 - 10) * e).toFixed(2) + 'px';
+    const scale = 1 - .18 * e;
+    const fw = flyer.offsetWidth * scale, fh = flyer.offsetHeight * scale;
     const nh = innerWidth <= 600 ? 28 : 34;
     const base = innerWidth <= 600 ? 120 : 200;
-    const tw = r.width * .78, th = r.height * .78;
-    const tx = (innerWidth - tw) / 2, ty = (nh - th) / 2;
+    const tx = (innerWidth - fw) / 2, ty = (nh - fh) / 2;
     const top0 = r.top + scrollY; // where the logo sits before any scroll
     // rise first, then slide along the top edge into the notch, so the logo never crosses the headline
     const ey = 1 - Math.pow(1 - t, 3);
@@ -423,7 +429,7 @@ Tell me what you did after each step, and stop if anything looks wrong.</pre>
     flyer.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px) scale(' + scale.toFixed(3) + ')';
     if (t > 0) {
       if (!pinned) { pinned = true; notch.classList.remove('open'); notch.classList.add('pinned'); }
-      notch.style.width = (base + (tw + 36 - base) * e).toFixed(1) + 'px';
+      notch.style.width = (base + (fw + 36 - base) * e).toFixed(1) + 'px';
       notch.style.height = nh + 'px';
     } else if (pinned) {
       pinned = false; notch.classList.remove('pinned'); notch.style.width = ''; notch.style.height = '';
