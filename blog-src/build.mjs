@@ -17,6 +17,8 @@ import { fileURLToPath } from "node:url";
 const SITE = "https://notchpress.space.fast";
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..");
+// One "Published with Spacefast" credit for every footer; index.html carries a copy (test/footer.test.js keeps them in step).
+const SPACEFAST_CREDIT = readFileSync(join(here, "spacefast-credit.html"), "utf8").trim();
 const preview = process.argv.includes("--preview");
 const DMG = "https://github.com/dhanson-wp/notchpress/releases/download/v0.6.1/NotchPress-0.6.1.dmg";
 
@@ -184,6 +186,7 @@ function tail(rootPath) {
       <li><a href="https://github.com/dhanson-wp/notchpress/blob/main/CHANGELOG.md">Changelog</a></li>
       <li><a href="https://github.com/dhanson-wp/notchpress/issues">Report a bug</a></li>
     </ul>
+    ${SPACEFAST_CREDIT}
   </div>
 </footer>
 

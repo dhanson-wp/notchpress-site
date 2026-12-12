@@ -21,6 +21,8 @@ const SITE = "https://notchpress.space.fast";
 const REPO = "dhanson-wp/notchpress";
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..");
+// Same footer credit as the landing page and blog.
+const SPACEFAST_CREDIT = readFileSync(join(root, "blog-src", "spacefast-credit.html"), "utf8").trim();
 const arg = (name) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : undefined; };
 const preview = process.argv.includes("--preview");
 const out = arg("--out") || root;
@@ -308,6 +310,7 @@ function foot(r) {
       <li><a href="https://github.com/dhanson-wp/notchpress/blob/main/CHANGELOG.md">Changelog</a></li>
       <li><a href="https://github.com/dhanson-wp/notchpress/issues">Report a bug</a></li>
     </ul>
+    ${SPACEFAST_CREDIT}
   </div>
 </footer>
 <script>
