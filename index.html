@@ -52,7 +52,7 @@ p{margin:0}
 .nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0}
 .nav ul a{color:#fff;text-decoration:none;opacity:.88}
 .nav ul a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
-.hero-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 40px;align-items:end}
 .hero .lede{color:rgba(255,255,255,.9);margin-top:20px}
 .cta{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
@@ -103,6 +103,23 @@ p{margin:0}
 .small{font-size:15px;color:var(--soft);margin-top:16px}
 kbd{font:600 .85em -apple-system,system-ui,sans-serif;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--bg)}
 
+/* copy a prompt for your AI agent */
+.agent{border:0;background:transparent;color:#fff;cursor:pointer;font-family:inherit;gap:10px;padding:0 18px 0 12px}
+.pile{display:flex;align-items:center}
+.pile svg{width:24px;height:24px;border-radius:50%;box-shadow:0 0 0 2px var(--ring,#3b58e0);flex:none}
+.pile svg+svg{margin-left:-7px}
+.agent .cp{width:16px;height:16px;opacity:.75}
+.agent.done .cp{opacity:1}
+.prompt{margin-top:28px;background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,2.6vw,26px)}
+.prompt-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.prompt-top h3{display:flex;align-items:center;gap:12px}
+.prompt .pile{--ring:var(--bg)}
+.prompt .pile svg{width:24px;height:24px}
+.prompt pre{margin:16px 0 0;max-height:11.2em;overflow:auto;background:var(--panel);border-radius:12px;padding:14px 16px;font:13.5px/1.6 ui-monospace,"SF Mono",Menlo,monospace;white-space:pre-wrap;color:var(--ink)}
+.prompt .copy{background:var(--blue);min-height:38px}
+.prompt .copy:hover{background:#2f49c9}
+.prompt .small{margin-top:12px}
+
 /* from the blog */
 .post-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .post-card{display:flex;flex-direction:column;gap:10px;padding:24px 24px 26px;border-radius:18px;background:var(--panel);color:var(--ink);text-decoration:none;transition:transform .15s}
@@ -152,11 +169,16 @@ footer a{color:var(--soft)}
           <a class="btn primary dl" href="https://github.com/dhanson-wp/notchpress/releases/download/v0.6.1/NotchPress-0.6.1.dmg">
             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0l-4-4m4 4l4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             Download for Mac</a>
-          <a class="btn ghost" href="https://github.com/dhanson-wp/notchpress">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-            Source on GitHub</a>
+          <button class="btn ghost agent" type="button" data-copy-prompt title="Copy a prompt that has your AI agent install NotchPress and connect your site">
+            <span class="pile" aria-hidden="true">
+              <svg viewBox="0 0 26 26"><title>Claude Code</title><circle cx="13" cy="13" r="13" fill="#D97757"/><g stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M13 6v14M6 13h14M8 8l10 10M18 8L8 18"/></g></svg>
+              <svg viewBox="0 0 26 26"><title>Codex</title><circle cx="13" cy="13" r="13" fill="#0d0f17"/><path d="M8 9.5l3.5 3.5L8 16.5M13.5 17h5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg viewBox="0 0 26 26"><title>Cursor</title><circle cx="13" cy="13" r="13" fill="#26262b"/><path d="M13 6.5l6 3.4v6.2l-6 3.4-6-3.4V9.9zM7 9.9l6 3.4 6-3.4M13 13.3v6.2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+              <svg viewBox="0 0 26 26"><title>Gemini CLI</title><defs><linearGradient id="gm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8cff"/><stop offset="1" stop-color="#a66bff"/></linearGradient></defs><circle cx="13" cy="13" r="12.5" fill="#fff" stroke="#d9deec"/><path d="M13 5c.6 4.3 3.7 7.4 8 8-4.3.6-7.4 3.7-8 8-.6-4.3-3.7-7.4-8-8 4.3-.6 7.4-3.7 8-8z" fill="url(#gm)"/></svg>
+            </span>
+            <span class="lbl">Copy prompt</span><svg class="cp" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 3.5V3a1 1 0 00-1-1H3a1 1 0 00-1 1v7a1 1 0 001 1h.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
         </div>
-        <p class="meta"><span class="ver">Version 0.6.1</span> · Free and open source (MIT) · macOS 14 or later, Apple silicon and Intel</p>
+        <p class="meta"><span class="ver">Version 0.6.1</span> · <a href="https://github.com/dhanson-wp/notchpress">Free and open source</a> (MIT) · macOS 14 or later, Apple silicon and Intel</p>
       </div>
     </div>
     <div class="screen">
@@ -215,6 +237,28 @@ footer a{color:var(--soft)}
         <li>Open NotchPress, then connect your site by typing its address. WordPress asks you to approve it, so you never copy a password around.</li>
       </ol>
       <p class="small">Needs macOS 14 Sonoma or later and WordPress 5.6 or later. Macs without a notch get a small drawn one, or the menu bar icon, your choice per display.</p>
+      <div class="prompt">
+        <div class="prompt-top">
+          <h3><span class="pile" aria-hidden="true">
+          <svg viewBox="0 0 26 26"><title>Claude Code</title><circle cx="13" cy="13" r="13" fill="#D97757"/><g stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M13 6v14M6 13h14M8 8l10 10M18 8L8 18"/></g></svg>
+          <svg viewBox="0 0 26 26"><title>Codex</title><circle cx="13" cy="13" r="13" fill="#0d0f17"/><path d="M8 9.5l3.5 3.5L8 16.5M13.5 17h5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 26 26"><title>Cursor</title><circle cx="13" cy="13" r="13" fill="#26262b"/><path d="M13 6.5l6 3.4v6.2l-6 3.4-6-3.4V9.9zM7 9.9l6 3.4 6-3.4M13 13.3v6.2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 26 26"><title>Gemini CLI</title><defs><linearGradient id="gm2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8cff"/><stop offset="1" stop-color="#a66bff"/></linearGradient></defs><circle cx="13" cy="13" r="12.5" fill="#fff" stroke="#d9deec"/><path d="M13 5c.6 4.3 3.7 7.4 8 8-4.3.6-7.4 3.7-8 8-.6-4.3-3.7-7.4-8-8 4.3-.6 7.4-3.7 8-8z" fill="url(#gm2)"/></svg>
+        </span>Or let your AI agent do it</h3>
+          <button class="copy" type="button" data-copy-prompt><span class="lbl">Copy prompt</span></button>
+        </div>
+        <pre id="agent-prompt">Install NotchPress on my Mac for me. It's a free, open source app for posting to WordPress from the MacBook notch: https://github.com/dhanson-wp/notchpress
+
+1. Check that this Mac runs macOS 14 or later.
+2. Find the newest release at https://api.github.com/repos/dhanson-wp/notchpress/releases/latest. Download its .dmg and its .sha256 file, and check that the checksum matches before going on.
+3. Mount the .dmg, copy NotchPress.app into /Applications, then unmount it.
+4. NotchPress isn't notarized by Apple yet. Ask me first, then run:
+   xattr -dr com.apple.quarantine /Applications/NotchPress.app
+5. Open NotchPress and help me connect my WordPress site. I type the site's address in NotchPress and approve it in my browser. Never ask me for my WordPress password.
+
+Tell me what you did after each step, and stop if anything looks wrong.</pre>
+        <p class="small">Paste it into Claude Code, Codex, Cursor, Gemini CLI or any agent that can run commands on your Mac. It checks the download, asks before changing security settings, and never needs your password.</p>
+      </div>
     </div>
     <div class="card">
       <h3>The first launch</h3>
@@ -352,6 +396,16 @@ footer a{color:var(--soft)}
     try { await navigator.clipboard.writeText(document.getElementById('cmd').textContent); btn.textContent = 'Copied'; }
     catch (e) { btn.textContent = 'Select and copy'; }
     setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
+  });
+
+  // copy the install prompt for an AI agent
+  document.querySelectorAll('[data-copy-prompt]').forEach(b => {
+    const lbl = b.querySelector('.lbl'), was = lbl.textContent;
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(document.getElementById('agent-prompt').textContent); lbl.textContent = 'Copied. Paste it into your agent'; b.classList.add('done'); }
+      catch (e) { document.getElementById('install').scrollIntoView(); lbl.textContent = 'Select and copy below'; }
+      setTimeout(() => { lbl.textContent = was; b.classList.remove('done'); }, 2400);
+    });
   });
 
   // point the download buttons at the newest release
