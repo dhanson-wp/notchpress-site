@@ -1,3 +1,8 @@
 node_modules/
 .spacefast/
 .env
+
+# NotchPress Help is built from the app repo at publish time (docs-src/build.mjs)
+/docs/
+/llms.txt
+/llms-full.txt

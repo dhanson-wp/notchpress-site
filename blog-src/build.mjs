@@ -127,6 +127,7 @@ function hero(rootPath, inner) {
     <ul>
       <li class="opt"><a href="${rootPath}${dir("")}#features">Features</a></li>
       <li class="opt"><a href="${rootPath}${dir("")}#install">Install</a></li>
+      <li><a href="${rootPath}${dir("docs/")}">Help</a></li>
       <li><a href="${rootPath}${dir("blog/")}" aria-current="page">Blog</a></li>
       <li><a href="https://github.com/dhanson-wp/notchpress">GitHub</a></li>
     </ul>
@@ -165,6 +166,7 @@ function tail(rootPath) {
   <div class="wrap">
     <span>Made by <a href="https://derekhanson.blog">Derek Hanson</a>. Not affiliated with Apple or the WordPress Foundation.</span>
     <ul>
+      <li><a href="${rootPath}${dir("docs/")}">Help</a></li>
       <li><a href="${rootPath}${dir("blog/")}">Blog</a></li>
       <li><a href="https://github.com/dhanson-wp/notchpress">GitHub</a></li>
       <li><a href="https://github.com/dhanson-wp/notchpress/blob/main/CHANGELOG.md">Changelog</a></li>

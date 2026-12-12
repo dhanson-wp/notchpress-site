@@ -4,9 +4,10 @@ Everything served at <https://notchpress.space.fast>, one Spacefast Space:
 
 - **The website**: `index.html` and `assets/`.
 - **The blog**: Markdown posts in `blog-src/posts/`, built into `blog/` (see [Blog](#blog)).
+- **Help** at `/docs/`, plus `/llms.txt` and `/llms-full.txt` for AI agents: built by `docs-src/` from the Markdown in the app repo's [docs/help](https://github.com/dhanson-wp/notchpress/tree/main/docs/help) (see [Help](#help)).
 - **The WordPress.com sign-in service** that downloaded copies of [NotchPress](https://github.com/dhanson-wp/notchpress) use: `functions/` and `src/`.
 
-They share one Space, so every publish has to carry all three. `zsh tools/publish-site.sh` takes care of that (see [Deploy](#setting-it-up)).
+They share one Space, so every publish has to carry all of them. `zsh tools/publish-site.sh` takes care of that (see [Deploy](#setting-it-up)).
 
 **This repo doesn't take contributions.** It's public so you can see how the site and the sign-in service work, but issues and pull requests aren't accepted here. To report a bug in NotchPress, or suggest something, use the [app's issues](https://github.com/dhanson-wp/notchpress/issues). The sign-in service is MIT licensed; the website, blog and design are not (see [LICENSE](LICENSE)).
 
@@ -88,3 +89,17 @@ npm test
 ```
 
 Node's built-in test runner, no install needed.
+
+## Help
+
+The Help pages are written in the app repo, next to the code they describe, in [docs/help](https://github.com/dhanson-wp/notchpress/tree/main/docs/help). This repo only holds how they look and get built: `docs-src/build.mjs`, `docs-src/docs.css` and `docs-src/docs.js` (search, the Copy page menu, copy buttons).
+
+```bash
+node docs-src/build.mjs --from ../notchpress/docs/help   # preview from a local checkout of the app
+node docs-src/build.mjs                                  # the latest release, from GitHub
+node docs-src/build.mjs --ref main                       # another tag or branch
+```
+
+It writes `docs/` (a page and a `.md` twin per page, the screenshots, `search.json`), `llms.txt` and `llms-full.txt`. Those are build output, so git ignores them. `tools/publish-site.sh` builds them into the publish folder from the app's latest release tag, so the live docs always match the download; `NP_DOCS_REF=main zsh tools/publish-site.sh production` publishes a docs-only fix before the next release. If Help can't be built, nothing is published, since a publish without it would take the live docs down.
+
+Add `--preview` to make links end in `index.html` so the pages work when opened as files.
