@@ -5,9 +5,33 @@
   <link href="https://notchpress.space.fast/blog/feed.xml" rel="self"/>
   <link href="https://notchpress.space.fast/blog/"/>
   <id>https://notchpress.space.fast/blog/</id>
-  <updated>2026-12-10T12:00:00Z</updated>
+  <updated>2026-12-12T12:00:00Z</updated>
   <author><name>Derek Hanson</name></author>
   <icon>https://notchpress.space.fast/assets/favicon-64.png</icon>
+  <entry>
+    <title>NotchPress 0.6.1: safer deletes, and where every post lives</title>
+    <link href="https://notchpress.space.fast/blog/safer-deletes-and-where-posts-live/"/>
+    <id>https://notchpress.space.fast/blog/safer-deletes-and-where-posts-live/</id>
+    <published>2026-12-12T12:00:00Z</published>
+    <updated>2026-12-12T12:00:00Z</updated>
+    <category term="Release"/>
+    <summary>A safety fix. NotchPress now checks your site before deleting anything, shows where each draft lives, and clears copies of posts that have gone live.</summary>
+    <content type="html">&lt;p&gt;Version 0.6.1 is a small release with one job: making sure a post you've published can't disappear by accident.&lt;/p&gt;
+&lt;p&gt;Here's the bug it fixes. Say you start a draft in the notch, then finish and publish it in the block editor. NotchPress still had its own copy marked as a draft, so deleting that &quot;draft&quot; from the notch moved the live post to your site's trash. If you're on 0.6.0 or earlier, please update.&lt;/p&gt;
+&lt;h2 id=&quot;delete-checks-the-site-first&quot;&gt;Delete checks the site first&lt;/h2&gt;
+&lt;p&gt;Before deleting anything that's on your site, NotchPress now asks the site what state the post is really in. A draft is deleted the way it always was, with undo. If the post is published, scheduled or private, you get a choice instead:&lt;/p&gt;
+&lt;ul&gt;&lt;li&gt;&lt;strong&gt;Remove from NotchPress&lt;/strong&gt; clears the copy in the notch. The post stays up.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Move post to Trash&lt;/strong&gt; takes it down, same as trashing it in wp-admin.&lt;/li&gt;&lt;li&gt;&lt;strong&gt;Cancel&lt;/strong&gt; leaves everything alone.&lt;/li&gt;&lt;/ul&gt;
+&lt;p&gt;If the site can't be reached, nothing is deleted.&lt;/p&gt;
+&lt;figure class=&quot;pic&quot;&gt;&lt;img src=&quot;https://notchpress.space.fast/assets/blog/composer-confirm-live-0.6.1.jpg&quot; alt=&quot;A &amp;quot;Live on your site&amp;quot; warning with Cancel, Remove from NotchPress, and Move post to Trash buttons&quot; loading=&quot;lazy&quot;&gt;&lt;/figure&gt;
+&lt;h2 id=&quot;see-where-each-post-lives&quot;&gt;See where each post lives&lt;/h2&gt;
+&lt;p&gt;Every row in Drafts now says where the post is: &lt;strong&gt;Only on this Mac&lt;/strong&gt;, &lt;strong&gt;Draft on site&lt;/strong&gt;, &lt;strong&gt;Published&lt;/strong&gt; or &lt;strong&gt;Scheduled&lt;/strong&gt;, with a green dot on anything readers can see. &quot;Edited here&quot; means you have changes that haven't been sent yet. The composer's header says the same thing.&lt;/p&gt;
+&lt;p&gt;Live posts get a View button that opens them on your site, and published posts in the &lt;strong&gt;Recent on&lt;/strong&gt; list can be deleted too, after the same confirmation.&lt;/p&gt;
+&lt;figure class=&quot;pic&quot;&gt;&lt;img src=&quot;https://notchpress.space.fast/assets/blog/drafts-status-0.6.1.jpg&quot; alt=&quot;The Drafts list with status lines under each post, green dots on published posts, and View buttons&quot; loading=&quot;lazy&quot;&gt;&lt;/figure&gt;
+&lt;h2 id=&quot;published-posts-don-t-linger&quot;&gt;Published posts don't linger&lt;/h2&gt;
+&lt;p&gt;When a post you started in the notch goes live, its copy in NotchPress now clears itself. Each time the notch opens or closes (at most every 30 seconds), NotchPress checks the posts it has copies of. Once a post is live and nothing you typed here is newer than the site's version, the copy goes away. If you did make newer edits, they're kept.&lt;/p&gt;
+&lt;aside class=&quot;tip&quot;&gt;&lt;b&gt;Tip&lt;/b&gt;&lt;p&gt;Not sure whether a draft is safe to delete? Look for the green dot. No dot means readers can't see it.&lt;/p&gt;&lt;/aside&gt;
+&lt;p&gt;Download 0.6.1 from the &lt;a href=&quot;https://notchpress.space.fast/&quot;&gt;home page&lt;/a&gt;, or see everything that changed in the &lt;a href=&quot;https://github.com/dhanson-wp/notchpress/blob/main/CHANGELOG.md&quot;&gt;changelog&lt;/a&gt;.&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>NotchPress 0.6.0: links, a trash can, and fresh posts</title>
     <link href="https://notchpress.space.fast/blog/links-trash-and-fresh-posts/"/>
