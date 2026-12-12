@@ -86,6 +86,9 @@ footer{font-size:15px;color:var(--soft)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
 footer ul{display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;margin:0;padding:0}
 footer a{color:var(--soft)}
+footer .sf-credit{flex-basis:100%;display:inline-flex;align-items:center;gap:8px;width:max-content;max-width:100%;padding-top:16px;border-top:1px solid var(--line);color:var(--soft);font-size:13px;text-decoration:none}
+footer .sf-credit svg{height:15px;width:auto;color:var(--ink);opacity:.72;transition:opacity .15s ease-out,transform .3s var(--ease,ease-out)}
+footer .sf-credit:hover svg,footer .sf-credit:focus-visible svg{opacity:1;transform:translateX(2px)}
 
 /* micro-interactions, from the app's motion spec: ease-out curve, hover 150ms, press scale .97 at 160ms, never scale from 0 */
 :root{--ease:cubic-bezier(.22,1,.36,1);--sheet:cubic-bezier(.32,.72,0,1)}
