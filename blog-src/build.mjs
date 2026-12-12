@@ -119,7 +119,19 @@ ${css}</style>
 }
 
 function hero(rootPath, inner) {
-  return `<header class="hero band">
+  return `<button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><i></i><i></i></button>
+<div class="scrim" aria-hidden="true"></div>
+<nav class="menu" id="menu" aria-label="Menu">
+  <a class="brand menu-brand" href="${rootPath}${dir("")}"><img src="${rootPath}assets/icon-256.png" alt="" width="30" height="30">NotchPress</a>
+  <ul>
+    <li><a href="${rootPath}${dir("")}#features">Features</a></li>
+    <li><a href="${rootPath}${dir("")}#install">Install</a></li>
+    <li><a href="${rootPath}${dir("blog/")}" aria-current="page">Blog</a></li>
+    <li><a href="https://github.com/dhanson-wp/notchpress">GitHub</a></li>
+  </ul>
+  <a class="btn primary dl" href="${DMG}"><svg viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="arr" d="M10 3v10m0 0l-4-4m4 4l4-4"/><path d="M4 16h12"/></g></svg>Download for Mac</a>
+</nav>
+<header class="hero band">
   <svg class="dashes" aria-hidden="true"></svg>
   <div class="notch" aria-hidden="true"></div>
   <nav class="nav" aria-label="Main">
@@ -151,7 +163,7 @@ function tail(rootPath) {
     </div>
     <div class="btns">
       <a class="btn primary dl" href="${DMG}">
-        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0l-4-4m4 4l4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="arr" d="M10 3v10m0 0l-4-4m4 4l4-4"/><path d="M4 16h12"/></g></svg>
         Download for Mac</a>
       <a class="btn ghost" href="${rootPath}blog/feed.xml">
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4a12 12 0 0112 12M4 9a7 7 0 017 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="5" cy="15" r="1.6" fill="currentColor"/></svg>
