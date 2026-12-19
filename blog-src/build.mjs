@@ -20,7 +20,7 @@ const root = join(here, "..");
 // One "Published with Spacefast" credit for every footer; index.html carries a copy (test/footer.test.js keeps them in step).
 const SPACEFAST_CREDIT = readFileSync(join(here, "spacefast-credit.html"), "utf8").trim();
 const preview = process.argv.includes("--preview");
-const DMG = "https://github.com/dhanson-wp/notchpress/releases/download/v0.6.1/NotchPress-0.6.1.dmg";
+const DMG = "https://github.com/dhanson-wp/notchpress/releases/download/v0.6.2/NotchPress-0.6.2.dmg";
 
 // ---------- posts ----------
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
