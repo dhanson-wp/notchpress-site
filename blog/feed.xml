@@ -5,9 +5,26 @@
   <link href="https://notchpress.space.fast/blog/feed.xml" rel="self"/>
   <link href="https://notchpress.space.fast/blog/"/>
   <id>https://notchpress.space.fast/blog/</id>
-  <updated>2026-12-18T12:00:00Z</updated>
+  <updated>2026-12-19T12:00:00Z</updated>
   <author><name>Derek Hanson</name></author>
   <icon>https://notchpress.space.fast/assets/favicon-64.png</icon>
+  <entry>
+    <title>NotchPress 0.6.3: Cancel a published post</title>
+    <link href="https://notchpress.space.fast/blog/cancel-a-published-post/"/>
+    <id>https://notchpress.space.fast/blog/cancel-a-published-post/</id>
+    <published>2026-12-19T12:00:00Z</published>
+    <updated>2026-12-19T12:00:00Z</updated>
+    <category term="Release"/>
+    <summary>Open a published post from Drafts, then change your mind. A new Cancel button leaves the post as it is on your site and clears it out of the notch.</summary>
+    <content type="html">&lt;p&gt;Version 0.6.3 adds one button.&lt;/p&gt;
+&lt;p&gt;When you open a published post from Drafts, the notch drops you straight into editing it. That's handy when you want to fix a typo, but if you only wanted a look, there was no clean way out. &lt;strong&gt;New post&lt;/strong&gt; worked, but it kept a copy of the old post in Drafts.&lt;/p&gt;
+&lt;p&gt;Now the &quot;Editing a published post&quot; banner has a &lt;strong&gt;Cancel&lt;/strong&gt; button. It leaves the post exactly as it is on your site and clears it out of the notch, so you're back to a fresh post.&lt;/p&gt;
+&lt;figure class=&quot;pic&quot;&gt;&lt;img src=&quot;https://notchpress.space.fast/assets/blog/editing-published-cancel-0.6.3.jpg&quot; alt=&quot;The &amp;quot;Editing a published post&amp;quot; banner with View, Cancel and New post buttons&quot; loading=&quot;lazy&quot;&gt;&lt;/figure&gt;
+&lt;p&gt;If you'd already typed changes, Cancel throws them away and shows &lt;strong&gt;Undo&lt;/strong&gt; for a few seconds, in case you didn't mean to. Your site never sees them.&lt;/p&gt;
+&lt;figure class=&quot;pic&quot;&gt;&lt;img src=&quot;https://notchpress.space.fast/assets/blog/changes-discarded-0.6.3.jpg&quot; alt=&quot;An empty composer with &amp;quot;Changes discarded&amp;quot; and an Undo button&quot; loading=&quot;lazy&quot;&gt;&lt;/figure&gt;
+&lt;p&gt;It works the same for scheduled and private posts. See &lt;a href=&quot;https://notchpress.space.fast/docs/publishing/drafts/#edit-a-published-post&quot;&gt;Edit a published post&lt;/a&gt; in Help.&lt;/p&gt;
+&lt;p&gt;Download 0.6.3 from the &lt;a href=&quot;https://notchpress.space.fast/&quot;&gt;home page&lt;/a&gt;, or see the &lt;a href=&quot;https://github.com/dhanson-wp/notchpress/blob/main/CHANGELOG.md&quot;&gt;changelog&lt;/a&gt;.&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>NotchPress 0.6.2: published posts leave the notch</title>
     <link href="https://notchpress.space.fast/blog/published-posts-leave-the-notch/"/>
